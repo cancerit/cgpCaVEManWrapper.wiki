@@ -55,6 +55,8 @@ There are 9 steps:
  * Applies filters to the `T_vs_N.muts.vcf.gz` file. Produces `T_vs_N.muts.flagged.vcf.gz`
  * Command suffixed with `-process flag -index 1`
 
+**Flagging is described in further detail on the [cgpCaVEManPostProcessing wiki](https://github.com/cancerit/cgpCaVEManPostProcessing/wiki)**
+
 ## Overview of cgpCaVEManWrapper workflow
 
 ![](images/cgpCaVEManWrapper_workflow.png)
