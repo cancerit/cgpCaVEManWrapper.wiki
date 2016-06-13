@@ -7,11 +7,11 @@ Option [2](#-farm-style-execution) provides more control over individual steps i
 
 ## Single host execution
 
-Single host execution does require a host with a reasonable level of resources. Minimum specification:
+Single host execution does require a reasonable level of resources. Minimum specification (Based on WGS at 30x coverage):
 
-* CPU
-* RAM (Gb)
+* CPU 32
+* RAM (Gb) 4 / CPU (Some data may require far higher resources)
 
-
+**NB The code will recover from failure and restart at the last successful section.**
 
 ## Farm style execution
