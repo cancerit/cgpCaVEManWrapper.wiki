@@ -43,14 +43,18 @@ There are 9 steps:
  * One job per line in `splitList`, uses the profile built in the mstep, combined with sequence data and copy number to assign a probability to each possible genotype at each position.
  * Command suffixed with `-process estep -index N`
  * `N` is between `1` and the number of lines in `splitList`
- * Positions where germline mutation probabilities total more than the `-snp-cutoff` are output to `T_vs_N.snps.vcf`
- * Positions where somatic mutation probabilities total more than the `-mut-cutoff` are output to `T_vs_N.muts.vcf`
+ * Positions where germline mutation probabilities total more than the `-snp-cutoff` are output to `<split_section>.snps.vcf`
+ * Positions where somatic mutation probabilities total more than the `-mut-cutoff` are output to `<split_section>.muts.vcf`
 7. merge_results
- * 
- * Command suffixed with `-process estep -index N`
+ * Merges all output results files into per-genome files names `T_vs_N.*.vcf`.
+ * Command suffixed with `-process merge_results -index 1`
+8. add_ids
+ * Appends UUIDs to each entry in both the snps and the muts output VCF files.
+ * Command suffixed with `-process add_ids -index 1`
+9. flag
+ * Applies filters to the `T_vs_N.muts.vcf.gz` file. Produces `T_vs_N.muts.flagged.vcf.gz`
+ * Command suffixed with `-process flag -index 1`
 
 ## Overview of cgpCaVEManWrapper workflow
-
-Info about numbers of jobs in steps
 
 ![](images/cgpCaVEManWrapper_workflow.png)
