@@ -22,4 +22,4 @@ For users with access to a compute farm it is possible to break down the executi
 
 Info about numbers of jobs in steps
 
-![](https://drive.google.com/file/d/0B-oOH-nkHkH6U1pSWWJRRG1mUzA/view?usp=sharing)
+![](images/cgpCaVEManWrapperFlow.png)
