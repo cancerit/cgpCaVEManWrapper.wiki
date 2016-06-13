@@ -15,3 +15,7 @@ Single host execution does require a reasonable level of resources. Minimum spec
 **NB The code will recover from failure and restart at the last successful section.**
 
 ## Farm style execution
+
+For users with access to a compute farm it is possible to break down the execution into the component parts (see [Overview](#-overview-of-cgpcavemanwrapper-workflow)).
+
+## Overview of cgpCaVEManWrapper workflow
