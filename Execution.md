@@ -18,6 +18,37 @@ Single host execution does require a reasonable level of resources. Minimum spec
 
 For users with access to a compute farm it is possible to break down the execution into the component parts (see [Overview](#overview-of-cgpcavemanwrapper-workflow)).
 
+There are 9 steps:
+
+1. setup
+ * Generate configuration files for the remaining steps.
+ * Command suffixed with `-process setup -index 1`
+2. split
+ * Split the genome into chunks by readsize and hard stop forced by contig ends
+ * Command suffixed with `-process setup -index X`
+ * `X` is between `1` and the number of contigs in `reference.fa.fai`
+3. split_concat
+ * Concatenate the split file sections into a single split section reference file
+ * Command suffixed with `-process split_concat -index 1`
+ * Generates `splitList`
+4. mstep
+ * One job per line in `splitList`, builds a profile of the section of the genome using various covariates
+ * Command suffixed with `-process mstep -index N`
+ * `N` is between `1` and the number of lines in `splitList`
+5. merge
+ * Merge the mstep profiles into a single profile for the whole genome
+ * Command suffixed with `-process merge -index 1`
+ * Produces `probs_arr`and `covs_arr`
+6. estep
+ * One job per line in `splitList`, uses the profile built in the mstep, combined with sequence data and copy number to assign a probability to each possible genotype at each position.
+ * Command suffixed with `-process estep -index N`
+ * `N` is between `1` and the number of lines in `splitList`
+ * Positions where germline mutation probabilities total more than the `-snp-cutoff` are output to `T_vs_N.snps.vcf`
+ * Positions where somatic mutation probabilities total more than the `-mut-cutoff` are output to `T_vs_N.muts.vcf`
+7. merge_results
+ * 
+ * Command suffixed with `-process estep -index N`
+
 ## Overview of cgpCaVEManWrapper workflow
 
 Info about numbers of jobs in steps
