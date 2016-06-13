@@ -22,4 +22,4 @@ For users with access to a compute farm it is possible to break down the executi
 
 Info about numbers of jobs in steps
 
-![Detailed cgpCaVEManWrapper workflow](https://drive.google.com/open?id=0B-oOH-nkHkH6U1pSWWJRRG1mUzA)
+![](https://drive.google.com/file/d/0B-oOH-nkHkH6U1pSWWJRRG1mUzA/view?usp=sharing)
