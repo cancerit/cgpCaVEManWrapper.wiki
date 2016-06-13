@@ -19,3 +19,7 @@ Single host execution does require a reasonable level of resources. Minimum spec
 For users with access to a compute farm it is possible to break down the execution into the component parts (see [Overview](#-overview-of-cgpcavemanwrapper-workflow)).
 
 ## Overview of cgpCaVEManWrapper workflow
+
+Info about numbers of jobs in steps
+
+![Detailed cgpCaVEManWrapper workflow](https://drive.google.com/open?id=0B-oOH-nkHkH6U1pSWWJRRG1mUzA)
