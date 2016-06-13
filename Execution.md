@@ -1,9 +1,9 @@
 # How to Run cgpCaVEManWrapper
 
-1. [Single Host Execution](#-single-host-execution)
-2. [Farm style execution](#-farm-style-execution)
+1. [Single Host Execution](#single-host-execution)
+2. [Farm style execution](#farm-style-execution)
 
-Option [2](#-farm-style-execution) provides more control over individual steps in the process. For CaVEMan option [2](#-farm-style-execution) is preferred as option [1](#-single-host-execution) results in much longer runtimes.
+Option [2](#farm-style-execution) provides more control over individual steps in the process. For CaVEMan option [2](#farm-style-execution) is preferred as option [1](#single-host-execution) results in much longer runtimes.
 
 ## Single host execution
 
@@ -16,7 +16,7 @@ Single host execution does require a reasonable level of resources. Minimum spec
 
 ## Farm style execution
 
-For users with access to a compute farm it is possible to break down the execution into the component parts (see [Overview](#-overview-of-cgpcavemanwrapper-workflow)).
+For users with access to a compute farm it is possible to break down the execution into the component parts (see [Overview](#overview-of-cgpcavemanwrapper-workflow)).
 
 ## Overview of cgpCaVEManWrapper workflow
 
