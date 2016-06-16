@@ -19,9 +19,13 @@ Decreasing this value can help rescue variants called as SNPs due to low coverag
 
 `-mut_probability_cutoff`
 
+The minimum sum probability of all possible somatic mutation genotypes before a position is output to the muts.vcf file.
+Increasing this value will reduce the number of mutations output to the file.
 
 ## Germline output cutoff
 
 `-snp_probability_cutoff`
-  -mpc    Minimum total somatic genotype probability for output
-     -spc    Minimum total germline genotype probability for output
+
+The minimum sum probability of all possible germline mutation (SNP) genotypes before a position is output to the snp.vcf file.
+Increasing this value will reduce the number of SNPs output.
+ 
