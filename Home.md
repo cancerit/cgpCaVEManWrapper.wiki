@@ -8,4 +8,4 @@ These wiki pages are provided as a base level of documentation for users.
 
 [[Advanced Parameters|Advanced Parameters]]
 
-[cgpCaVEManWrapper Paper](link to wrapper)
+[cgpCaVEManWrapper Paper](http://onlinelibrary.wiley.com/doi/10.1002/cpbi.20/full)
