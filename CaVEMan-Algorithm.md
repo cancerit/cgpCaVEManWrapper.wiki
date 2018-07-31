@@ -1,11 +1,11 @@
 At each site of the genome CaVEMan calculates the probability of there
 being a somatic mutation given a pre-specified normal contamination,
-\(c\), of the tumour sample, a site specific copy number for both
-germline, \(N_g\), and tumour, \(N_t\), and also prior probabilities
-that the site has a somatic variant, \(P(Som)\), or germline variant,
-\(P(SNP)\). At each of these sites the model considers the set of
-possible germline, \(G_g\), and tumour genotypes, \(G_t\), constructed
-from the reference allele \(A\) and a single variant allele \(B\). We
+![$c$](http://latex.codecogs.com/gif.latex?$c$), of the tumour sample, a site specific copy number for both
+germline, ![$N_g$](http://latex.codecogs.com/gif.latex?$N_g$), and tumour, ![$N_t$](http://latex.codecogs.com/gif.latex?$N_t$), and also prior probabilities
+that the site has a somatic variant, ![$P(Som)$](http://latex.codecogs.com/gif.latex?$P(Som)$), or germline variant,
+![$P(SNP)$](http://latex.codecogs.com/gif.latex?$P(SNP)$). At each of these sites the model considers the set of
+possible germline, ![$G_g$](http://latex.codecogs.com/gif.latex?$G_g$), and tumour genotypes, ![$G_t$](http://latex.codecogs.com/gif.latex?$G_t$), constructed
+from the reference allele ![$A$](http://latex.codecogs.com/gif.latex?$A$) and a single variant allele ![$B$](http://latex.codecogs.com/gif.latex?$B$). We
 have three disjoint sets of joint
 genotypes:
 
