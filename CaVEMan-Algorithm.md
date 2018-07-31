@@ -18,7 +18,7 @@ genotypes:
 ![${\Omega_r = \{ (G_g, G_t) : G_g=\underbrace{A \ldots A}_{\text{$N_g$ copies.}},G_g=\underbrace{A \ldots A}_{\text{$N_t$ copies.}}\} {Reference Genotype}}$ ](https://latex.codecogs.com/gif.latex?\inline&space;{\Omega_r&space;=&space;\{&space;(G_g,&space;G_t)&space;:&space;G_g=\underbrace{A&space;\ldots&space;A}_{\text{$N_g$&space;copies.}},G_g=\underbrace{A&space;\ldots&space;A}_{\text{$N_t$&space;copies.}}\}&space;{Reference&space;Genotype}})
 
 
-The union of the above 3 sets, ![$\Omega\$](http://latex.codecogs.com/gif.latex?$\Omega\$), gives the set of possible genotypes considered by the model. We can then express prior probability of set membership probabilities in terms of our priors (assuming independence):
+The union of the above 3 sets, ![$\Omega\$](http://latex.codecogs.com/gif.latex?$\Omega\$), gives the set of possible genotypes considered by the model. We can then express prior probability of set membership probabilities in terms of our priors:
 
 ![$P((G_g,G_t)\in\Omega_s)=P(Som)(1-P(SNP))$](https://latex.codecogs.com/gif.latex?\inline&space;P((G_g,G_t)\in\Omega_s)=P(Som)(1-P(SNP)))
 
@@ -35,7 +35,7 @@ The central equation in the Caveman algorithm represents the probability of each
 ![\[$P(G_g,G_t|D)=\frac{P(D|G_g,G_t)P(G_g,G_t)}{\sum_{(G_g,G_t)\in\Omega}P(D|G_g,G_t)P(G_g,G_t)}$\]
 ](https://latex.codecogs.com/gif.latex?$$P(G_g,G_t|D)=\frac{P(D|G_g,G_t)P(G_g,G_t)}{\sum_{(G_g,G_t)\in\Omega}P(D|G_g,G_t)P(G_g,G_t)}$$) (1)
 
-We have already discussed how the prior is calculated, it now remains to calculate ![$\(P(D|G_g,G_t)\)$](http://latex.codecogs.com/gif.latex?$\(P(D|G_g,G_t)\)$). We assume that for a given mapped read at position ![$\(p\)$](http://latex.codecogs.com/gif.latex?$\(p\)$) the true base ![\[$\hat{R}_p=x$\]
+We have already discussed how the prior is calculated, it now remains to calculate ![\[$P(D\left |G_g,G_t)$\]](https://latex.codecogs.com/gif.latex?$P(D\left&space;|G_g,G_t)$). We assume that for a given mapped read at position ![$\(p\)$](http://latex.codecogs.com/gif.latex?$\(p\)$) the true base ![\[$\hat{R}_p=x$\]
 ](https://latex.codecogs.com/gif.latex?$$\hat{R}_p=x$$) is called as base ![$\(C\)$](http://latex.codecogs.com/gif.latex?$\(C\)$) with probability ![\[$P(R_p=C|\hat{R}_p=x,\theta)$\]](https://latex.codecogs.com/gif.latex?$P(R_p=C|\hat{R}_p=x,\theta)$) given covariates ![$\(\theta\)$](http://latex.codecogs.com/gif.latex?$\(\theta\)$). Caveman considers the following covariates:
 
 1.  lane/read group
@@ -63,8 +63,8 @@ We can calculate the ![\[$P^{(t)}$\]](https://latex.codecogs.com/gif.latex?$P^{(
 
 ![\[{P^{(t)}(R_p=C|\hat{R}_p,\theta,G_g,G_t)&=&P(R_p=C|\hat{R}_p=A,\theta)P(\hat{R}_p=A|G_g,G_t)+P(R_p=C|\hat{R}_p=B,\theta)P(\hat{R}_p=B|G_g,G_t)}\]](https://latex.codecogs.com/gif.latex?{P^{(t)}(R_p=C|\hat{R}_p,\theta,G_g,G_t)&=&P(R_p=C|\hat{R}_p=A,\theta)P(\hat{R}_p=A|G_g,G_t)&plus;P(R_p=C|\hat{R}_p=B,\theta)P(\hat{R}_p=B|G_g,G_t)})  (3)
 
-Now the adjusted contamination, ![\[$\hat{c}=\frac{c N_g}{c N_t +(1-c) N_g}$\]
-](https://latex.codecogs.com/gif.latex?$$\hat{c}=\frac{c&space;N_g}{c&space;N_t&space;&plus;(1-c)&space;N_g}$$), represents the probability that a read from the tumour sample comes from a normal cell. So, for the reads \(R\) coming from the tumour sample we have:
+Now the adjusted contamination, ![\[$\hat{c}=\frac{c N_g}{c N_g +(1-c) N_t}$\]
+](https://latex.codecogs.com/gif.latex?$$\hat{c}=\frac{c&space;N_g}{c&space;N_g&space;&plus;(1-c)&space;N_t}$$), represents the probability that a read from the tumour sample comes from a normal cell. So, for the reads \(R\) coming from the tumour sample we have:
 
 ![\[{P(\hat{R}_p=A|G_g,G_t)&=&P(\hat{R}_p=A| R\in Normal,G_g)P(R \in Normal)+P(\hat{R}_p=A| R\in Tumour)P(R \in Tumour,G_t)}\]](https://latex.codecogs.com/gif.latex?{P(\hat{R}_p=A|G_g,G_t)&=&P(\hat{R}_p=A|&space;R\in&space;Normal,G_g)P(R&space;\in&space;Normal)&plus;P(\hat{R}_p=A|&space;R\in&space;Tumour)P(R&space;\in&space;Tumour,G_t)})
 
