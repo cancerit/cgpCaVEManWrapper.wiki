@@ -1,13 +1,13 @@
 At each site of the genome CaVEMan calculates the probability of there
 being a somatic mutation given a pre-specified normal contamination,
-![$c$](http://latex.codecogs.com/gif.latex?$c$), of the tumour sample, a site specific copy number for both
-germline, ![$N_g$](http://latex.codecogs.com/gif.latex?$N_g$), and tumour, ![$N_t$](http://latex.codecogs.com/gif.latex?$N_t$), and also prior probabilities
-that the site has a somatic variant, ![$P(Som)$](http://latex.codecogs.com/gif.latex?$P(Som)$), or germline variant,
-![$P(SNP)$](http://latex.codecogs.com/gif.latex?$P(SNP)$).
+![c](http://latex.codecogs.com/gif.latex?c), of the tumour sample, a site specific copy number for both
+germline, ![N_g](http://latex.codecogs.com/gif.latex?N_g), and tumour, ![N_t](http://latex.codecogs.com/gif.latex?N_t), and also prior probabilities
+that the site has a somatic variant, ![P(Som)](http://latex.codecogs.com/gif.latex?P(Som)), or germline variant,
+![P(SNP)](http://latex.codecogs.com/gif.latex?P(SNP)).
 
 At each of these sites the model considers the set of
-possible germline, ![$G_g$](http://latex.codecogs.com/gif.latex?$G_g$), and tumour genotypes, ![$G_t$](http://latex.codecogs.com/gif.latex?$G_t$), constructed
-from the reference allele ![$A$](http://latex.codecogs.com/gif.latex?$A$) and a single variant allele ![$B$](http://latex.codecogs.com/gif.latex?$B$). We
+possible germline, ![G_g](http://latex.codecogs.com/gif.latex?G_g), and tumour genotypes, ![G_t](http://latex.codecogs.com/gif.latex?G_t), constructed
+from the reference allele ![A](http://latex.codecogs.com/gif.latex?A) and a single variant allele ![B](http://latex.codecogs.com/gif.latex?B). We
 have three disjoint sets of joint
 genotypes:
 
@@ -15,22 +15,22 @@ genotypes:
 
 ![${\Omega_g = \{ (G_g, G_t) : G_g\in\{\underbrace{A \ldots A}_{\text{$N_g-k$}}\underbrace{B \ldots B}_{\text{$k$}}:N_g\geq k > 0\},G_t\in\{\underbrace{A \ldots A}_{\text{$N_t-k$}}\underbrace{B \ldots B}_{\text{$k$}}:N_t\geq k \geq 0\}\} {SNP Genotypes}}$](https://latex.codecogs.com/gif.latex?\inline&space;{\Omega_g&space;=&space;\{&space;(G_g,&space;G_t)&space;:&space;G_g\in\{\underbrace{A&space;\ldots&space;A}_{\text{$N_g-k$}}\underbrace{B&space;\ldots&space;B}_{\text{$k$}}:N_g\geq&space;k&space;>&space;0\},G_t\in\{\underbrace{A&space;\ldots&space;A}_{\text{$N_t-k$}}\underbrace{B&space;\ldots&space;B}_{\text{$k$}}:N_t\geq&space;k&space;\geq&space;0\}\}&space;{SNP&space;Genotypes}})
 
-![${\Omega_r = \{ (G_g, G_t) : G_g=\underbrace{A \ldots A}_{\text{$N_g$ copies.}},G_g=\underbrace{A \ldots A}_{\text{$N_t$ copies.}}\} {Reference Genotype}}$ ](https://latex.codecogs.com/gif.latex?\inline&space;{\Omega_r&space;=&space;\{&space;(G_g,&space;G_t)&space;:&space;G_g=\underbrace{A&space;\ldots&space;A}_{\text{$N_g$&space;copies.}},G_g=\underbrace{A&space;\ldots&space;A}_{\text{$N_t$&space;copies.}}\}&space;{Reference&space;Genotype}})
+![{\Omega_r = \{ (G_g, G_t) : G_g=\underbrace{A \ldots A}_{\text{$N_g$ copies.}},G_g=\underbrace{A \ldots A}_{\text{$N_t$ copies.}}\} {Reference Genotype}}](https://latex.codecogs.com/gif.latex?\inline&space;{\Omega_r&space;=&space;\{&space;(G_g,&space;G_t)&space;:&space;G_g=\underbrace{A&space;\ldots&space;A}_{\text{$N_g$&space;copies.}},G_g=\underbrace{A&space;\ldots&space;A}_{\text{$N_t$&space;copies.}}\}&space;{Reference&space;Genotype}})
 
 
-The union of the above 3 sets, ![$\Omega\$](http://latex.codecogs.com/gif.latex?$\Omega\$), gives the set of possible genotypes considered by the model. We can then express prior probability of set membership probabilities in terms of our priors:
+The union of the above 3 sets, ![Omega](http://latex.codecogs.com/gif.latex?Omega), gives the set of possible genotypes considered by the model. We can then express prior probability of set membership probabilities in terms of our priors:
 
-![$P((G_g,G_t)\in\Omega_s)=P(Som)(1-P(SNP))$](https://latex.codecogs.com/gif.latex?\inline&space;P((G_g,G_t)\in\Omega_s)=P(Som)(1-P(SNP)))
+![P((G_g,G_t)\in\Omega_s)=P(Som)(1-P(SNP))](https://latex.codecogs.com/gif.latex?\inline&space;P((G_g,G_t)\in\Omega_s)=P(Som)(1-P(SNP)))
 
-![$P((G_g,G_t)\in \Omega_g)=P(SNP)$ ](https://latex.codecogs.com/gif.latex?\inline&space;P((G_g,G_t)\in&space;\Omega_g)=P(SNP))
+![P((G_g,G_t)\in \Omega_g)=P(SNP)](https://latex.codecogs.com/gif.latex?\inline&space;P((G_g,G_t)\in&space;\Omega_g)=P(SNP))
 
-![$P((G_g,G_t)\in\Omega_s)=(1-P(Som))(1-P(SNP))$ ](https://latex.codecogs.com/gif.latex?\inline&space;P((G_g,G_t)\in\Omega_s)=(1-P(Som))(1-P(SNP)))
+![P((G_g,G_t)\in\Omega_s)=(1-P(Som))(1-P(SNP))](https://latex.codecogs.com/gif.latex?\inline&space;P((G_g,G_t)\in\Omega_s)=(1-P(Som))(1-P(SNP)))
 
-![$P(G_g,G_t)&=&P(\Omega(G_g,G_t))P((G_g,G_t)|(G_g,G_t)\in \Omega(G_g,G_t))$ ](https://latex.codecogs.com/gif.latex?\inline&space;P(G_g,G_t)&=&P(\Omega(G_g,G_t))P((G_g,G_t)|(G_g,G_t)\in&space;\Omega(G_g,G_t)))
+![P(G_g,G_t)&=&P(\Omega(G_g,G_t))P((G_g,G_t)|(G_g,G_t)\in \Omega(G_g,G_t))](https://latex.codecogs.com/svg.image?\inline&space;P(G_g,G_t)=P(\Omega(G_g,G_t))P((G_g,G_t)|(G_g,G_t)\in&space;\Omega(G_g,G_t)))
 
-![\[$ = \frac{P(\Omega(G_g,G_t))}{\left | \Omega(G_g,G_t) \right |}$\]](https://latex.codecogs.com/gif.latex?$$&space;=&space;\frac{P(\Omega(G_g,G_t))}{\left&space;|&space;\Omega(G_g,G_t)&space;\right&space;|}$$)
+![\[ = \frac{P(\Omega(G_g,G_t))}{\left | \Omega(G_g,G_t) \right |}\]](https://latex.codecogs.com/gif.latex?&space;=&space;\frac{P(\Omega(G_g,G_t))}{\left&space;|&space;\Omega(G_g,G_t)&space;\right&space;|})
 
-The central equation in the Caveman algorithm represents the probability of each joint genotype given the data ![$\(D\)$](http://latex.codecogs.com/gif.latex?$\(D\)$) and is calculated using the Bayes’rule:
+The central equation in the Caveman algorithm represents the probability of each joint genotype given the data ![(D)](http://latex.codecogs.com/gif.latex?(D)) and is calculated using the Bayes’rule:
 
 ![\[$P(G_g,G_t|D)=\frac{P(D|G_g,G_t)P(G_g,G_t)}{\sum_{(G_g,G_t)\in\Omega}P(D|G_g,G_t)P(G_g,G_t)}$\]
 ](https://latex.codecogs.com/gif.latex?$$P(G_g,G_t|D)=\frac{P(D|G_g,G_t)P(G_g,G_t)}{\sum_{(G_g,G_t)\in\Omega}P(D|G_g,G_t)P(G_g,G_t)}$$) (1)
